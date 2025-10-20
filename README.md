@@ -95,3 +95,7 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+## Notes about `usePostQuery` hook
+
+The project includes a custom hook `src/usePostQuery.ts` that uses React Query. Calling the hook's `refetch()` will now always attempt to fetch fresh data from the network by invalidating the cached query first. This ensures you don't get a cached response when you need the latest data.
