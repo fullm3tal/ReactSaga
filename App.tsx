@@ -19,33 +19,19 @@ import ProfileScreen from './src/ProfileScreen';
 
 function App() {
 
-const queryClient = new QueryClient()
+  const queryClient = new QueryClient()
 
-const Stack = createStackNavigator();
+  const Stack = createStackNavigator();
 
   return (
     <QueryClientProvider client={queryClient}>
-   <NavigationContainer>
-    <Stack.Navigator>
-      <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="Profile" component={ProfileScreen} />
-    </Stack.Navigator>
-   </NavigationContainer>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Profile" component={ProfileScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
     </QueryClientProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <View style={{marginTop: 100}}/>
-      <Button  title={"Hello"} onPress={() => {
-        console.log('Hello');
-        console.log("World");
-      }} />
-    </View>
   );
 }
 
