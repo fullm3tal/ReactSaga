@@ -1,8 +1,10 @@
+import { useNavigation } from "@react-navigation/native";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Text, View } from "react-native";
 
 function HomeScreen() {
 
+  const {navigate} = useNavigation() as any;
     const {data, isLoading, error, refetch}= useQuery({
     queryKey: ['post'],
     queryFn: async () => {
@@ -13,7 +15,10 @@ function HomeScreen() {
   return (
     <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
         <Text>{JSON.stringify(data)}</Text>
+        <View style={{marginTop: 10}}/>
       <Button title="Home Screen" onPress={() => refetch()} />
+        <View style={{marginTop: 10}}/>
+          <Button title="Go to Profile" onPress={() => navigate('Profile')} />
     </View>
   );
 }
