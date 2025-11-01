@@ -16,43 +16,26 @@ import {
 } from 'react-native-safe-area-context';
 import HomeScreen from './src/HomeScreen';
 import ProfileScreen from './src/ProfileScreen';
+import InformationDetailScreen from './src/InformationDetailScreen';
 
 function App() {
 
-const queryClient = new QueryClient()
+  const queryClient = new QueryClient()
 
-const Stack = createStackNavigator();
+  const Stack = createStackNavigator();
 
   return (
     <QueryClientProvider client={queryClient}>
-   <NavigationContainer>
-    <Stack.Navigator>
-      <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="Profile" component={ProfileScreen} />
-    </Stack.Navigator>
-   </NavigationContainer>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Profile" component={ProfileScreen} />
+          <Stack.Screen name="Information" component={InformationDetailScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
     </QueryClientProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <View style={{marginTop: 100}}/>
-      <Button  title={"Hello"} onPress={() => {
-        console.log('Hello');
-        console.log("World");
-      }} />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
